@@ -145,3 +145,78 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
   }, { threshold: [0, 0.4] });
   observer.observe(jump);
 }
+
+// Each sector is a complete path from the employee to a related record.
+const personMap = document.querySelector(".person-map");
+if (personMap) {
+  const svg = personMap.querySelector("svg");
+  const description = personMap.querySelector("p");
+  const paths = [
+    { labels: ["Boston", "Massachusetts", "Northeast"], color: "#94b7a2",
+      text: "Maya works in Boston, Massachusetts. Her office belongs to the Northeast region." },
+    { labels: ["Tableau", "Creator"], color: "#e3b482",
+      text: "Maya has a Creator license for Tableau." },
+    { labels: ["Figma", "Full seat"], color: "#dca890",
+      text: "Maya has a full seat in Figma." },
+    { labels: ["Payments", "Operations", "Juniper Group"], color: "#a6b9df",
+      text: "Maya’s Payments team is part of the Operations department at Juniper Group." }
+  ];
+
+  function element(parent, tag, attributes) {
+    const el = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+    parent.append(el);
+    return el;
+  }
+
+  function point(radius, degrees) {
+    const angle = degrees * Math.PI / 180;
+    return [radius * Math.cos(angle), radius * Math.sin(angle)];
+  }
+
+  function arc(radius, start, end) {
+    return "A " + radius + " " + radius + " 0 0 " + (end > start ? 1 : 0) + " " + point(radius, end);
+  }
+
+  function select(group) {
+    for (const item of svg.querySelectorAll("g")) {
+      item.setAttribute("aria-pressed", String(item === group));
+    }
+    description.textContent = group.getAttribute("aria-label");
+  }
+
+  paths.forEach(({labels, color, text}, index) => {
+    const group = element(svg, "g", {role: "button", tabindex: 0, "aria-label": text, fill: color});
+    const start = -150 + index * 90;
+    const end = start + 90;
+    const step = 114 / labels.length;
+    labels.forEach((label, ring) => {
+      const inner = 42 + ring * step;
+      const outer = inner + step;
+      const d = "M " + point(inner, start) + arc(inner, start, end) +
+        " L " + point(outer, end) + arc(outer, end, start) + " Z";
+      element(group, "path", {d, class: "slice"});
+
+      // Reverse lower arcs to keep the text upright.
+      const reverse = point(1, start + 45)[1] > 0;
+      const radius = (inner + outer) / 2 + (reverse ? 5 : -5);
+      const [from, to] = reverse ? [end, start] : [start, end];
+      const id = "record-" + index + "-" + ring;
+      element(svg.querySelector("defs"), "path", {id, d: "M " + point(radius, from) + arc(radius, from, to)});
+      const title = element(group, "text", {});
+      element(title, "textPath", {href: "#" + id, startOffset: "50%"}).textContent = label;
+    });
+    group.addEventListener("click", () => select(group));
+    group.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") select(group);
+    });
+    group.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        select(group);
+      }
+    });
+    if (index === 0) select(group);
+  });
+  personMap.hidden = false;
+}

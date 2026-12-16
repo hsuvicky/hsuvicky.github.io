@@ -283,3 +283,44 @@ figure:first-child img { object-fit: contain; background: var(--wash) }
   .cv h2 { margin-top: 10px; padding-bottom: 3px }
   h2, .cv .role { color: #354835; font-size: 9pt }
 }
+
+.person-map:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(260px, 330px) 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.person-map svg { display: block; width: 100% }
+.person-map text {
+  fill: #17271f;
+  font: 600 15px "Segoe UI", system-ui, sans-serif;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.person-map .person-name { font: 21px Georgia, serif; fill: var(--text) }
+.person-map g { cursor: pointer; transform-origin: 0 0; transition: transform .2s ease }
+.person-map .slice { stroke: var(--paper); stroke-width: 2px; fill-opacity: .72 }
+.dark .person-map .slice { fill-opacity: .86 }
+.person-map g[aria-pressed=true] { transform: scale(1.035) }
+.person-map g[aria-pressed=true] .slice { fill-opacity: 1; stroke: var(--text); stroke-width: 1.2px }
+.person-map g:focus-visible { outline: none }
+.person-map g:focus-visible .slice { stroke-width: 3px }
+.person-map p { margin: 0; min-height: 4.65em }
+.loans { width: 100%; text-align: right; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.loans caption, .person-map h3 { text-align: left; margin: 8px 0 10px; font: 23px Georgia, serif; letter-spacing: -.02em }
+.loans th:first-child { text-align: left }
+.loans th, .loans td { padding: 10px 0 10px 6px }
+.loans th { padding-left: 0; font-weight: 500 }
+.loans thead, .loans span { font-size: .9em; color: var(--ink) }
+.loans span { display: block; font-weight: 400 }
+.loans thead { border-bottom: 1px solid var(--line) }
+.loans tfoot { border-top: 1px solid var(--line); color: var(--ink); font-weight: 600 }
+@media (max-width: 620px), (min-width: 821px) and (max-width: 980px) {
+  .person-map:not([hidden]) { grid-template-columns: 1fr; gap: 0 }
+  .person-map svg { width: min(100%, 316px); margin: auto }
+  .person-map h3 { font-size: 21px }
+}
+@media (max-width: 480px) {
+  .loans { font-size: 14px }
+  .loans thead { font-size: 13px }
+}
