@@ -144,20 +144,38 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
   observer.observe(jump);
 }
 
-// Each sector is a complete path from the employee to a related record.
+// Each ring represents a different level of the illustrative employee record.
 const personMap = document.querySelector(".person-map");
 if (personMap) {
   const svg = personMap.querySelector("svg");
   const description = personMap.querySelector("p");
   const paths = [
-    { labels: ["Boston", "Massachusetts", "Northeast"], color: "#94b7a2",
-      text: "Maya works in Boston, Massachusetts. Her office belongs to the Northeast region." },
-    { labels: ["Tableau", "Creator"], color: "#e3b482",
-      text: "Maya has a Creator license for Tableau." },
-    { labels: ["Figma", "Full seat"], color: "#dca890",
-      text: "Maya has a full seat in Figma." },
-    { labels: ["Payments", "Operations", "Juniper Group"], color: "#a6b9df",
-      text: "Maya’s Payments team is part of the Operations department at Juniper Group." }
+    { color: "#94b7a2", angle: 90, nodes: [
+      ["Boston", "In Boston, 18 employees have licenses for both Tableau and Excel but only use Excel for reporting."],
+      ["Massachusetts", "The Massachusetts offices buy the same reporting software under 3 separate contracts."],
+      ["Northeast", "Across the Northeast, 4 offices renew their reporting software in the same month."]
+    ]},
+    { color: "#e3b482", angle: 49, nodes: [
+      ["Excel", "2 teams maintain separate Excel reports from the same payments data."],
+      ["Microsoft 365", "48 employees already have Excel through Microsoft 365 and also pay for a separate reporting tool."]
+    ]},
+    { color: "#e8c899", angle: 55, nodes: [
+      ["Tableau", "12 of the 37 Tableau dashboards in Operations haven’t been opened in 90 days."],
+      ["Creator", "16 people with Tableau Creator licenses only view dashboards. They may qualify for a less expensive license."]
+    ]},
+    { color: "#dca890", angle: 41, nodes: [
+      ["Figma", "128 employees hold Figma licenses across 6 departments."],
+      ["Full seat", "32 employees with full Figma seats also have a license for another design tool with overlapping features."]
+    ]},
+    { color: "#cbb6d7", angle: 35, nodes: [
+      ["Miro", "5 teams use both Miro and FigJam for whiteboarding."],
+      ["Business", "Of 60 paid Miro Business seats, 9 haven’t been used in 90 days."]
+    ]},
+    { color: "#a6b9df", angle: 90, nodes: [
+      ["Payments", "The Payments team prepares the same weekly report in Excel and Tableau."],
+      ["Operations", "3 teams use separate tools for the same reporting workflow."],
+      ["Juniper Group", "Juniper Group has 7 contracts for 3 reporting tools. The next renewal covers 2 departments."]
+    ]}
   ];
 
   function element(parent, tag, attributes) {
@@ -176,19 +194,41 @@ if (personMap) {
     return "A " + radius + " " + radius + " 0 0 " + (end > start ? 1 : 0) + " " + point(radius, end);
   }
 
-  function select(group) {
-    for (const item of svg.querySelectorAll("g")) {
-      item.setAttribute("aria-pressed", String(item === group));
+  function bindSegment(group, label, insight) {
+    group.setAttribute("role", "button");
+    group.setAttribute("tabindex", "0");
+    group.setAttribute("aria-label", label);
+    group.setAttribute("aria-pressed", "false");
+    function select() {
+      if (group.getAttribute("aria-pressed") === "true") return;
+      svg.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
+      group.setAttribute("aria-pressed", "true");
+      description.textContent = insight;
     }
-    description.textContent = group.getAttribute("aria-label");
+    group.addEventListener("click", select);
+    group.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") select();
+    });
+    group.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        select();
+      }
+    });
+    return select;
   }
 
-  paths.forEach(({labels, color, text}, index) => {
-    const group = element(svg, "g", {role: "button", tabindex: 0, "aria-label": text, fill: color});
-    const start = -150 + index * 90;
-    const end = start + 90;
-    const step = 114 / labels.length;
-    labels.forEach((label, ring) => {
+  const showEmployee = bindSegment(svg.querySelector(".employee"), "Maya",
+    "Maya uses 4 applications across 2 business functions.");
+  showEmployee();
+
+  let start = -135;
+  paths.forEach(({nodes, color, angle}, index) => {
+    const end = start + angle;
+    const step = 114 / nodes.length;
+    nodes.forEach(([label, insight], ring) => {
+      const group = element(svg, "g", {fill: color});
+      bindSegment(group, label, insight);
       const inner = 42 + ring * step;
       const outer = inner + step;
       const d = "M " + point(inner, start) + arc(inner, start, end) +
@@ -196,25 +236,16 @@ if (personMap) {
       element(group, "path", {d, class: "slice"});
 
       // Reverse lower arcs to keep the text upright.
-      const reverse = point(1, start + 45)[1] > 0;
+      const reverse = point(1, start + angle / 2)[1] > 0;
       const radius = (inner + outer) / 2 + (reverse ? 5 : -5);
       const [from, to] = reverse ? [end, start] : [start, end];
       const id = "record-" + index + "-" + ring;
       element(svg.querySelector("defs"), "path", {id, d: "M " + point(radius, from) + arc(radius, from, to)});
-      const title = element(group, "text", {});
-      element(title, "textPath", {href: "#" + id, startOffset: "50%"}).textContent = label;
+      const title = element(group, "text", label === "Tableau" || label === "Payments" ? {style: "font-size:16px"} : {});
+      const text = element(title, "textPath", {href: "#" + id, startOffset: "50%"});
+      text.textContent = label;
     });
-    group.addEventListener("click", () => select(group));
-    group.addEventListener("pointerenter", event => {
-      if (event.pointerType === "mouse") select(group);
-    });
-    group.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        select(group);
-      }
-    });
-    if (index === 0) select(group);
+    start = end;
   });
   personMap.hidden = false;
 }
