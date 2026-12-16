@@ -1,3 +1,8 @@
+// Keep bookmarks to explicit index files working without exposing the filename.
+if (location.protocol.startsWith("http") && location.pathname.endsWith("/index.html")) {
+  history.replaceState(history.state, "", "./" + location.search + location.hash);
+}
+
 const theme = document.querySelector("#theme");
 function setTheme(dark) {
   document.documentElement.classList.toggle("dark", dark);

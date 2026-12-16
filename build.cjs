@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const dist = path.join(__dirname, "dist");
-const pages = ["index.html", "about/index.html", "resume.html", "hobbies/index.html"];
+const pages = ["index.html", "about/index.html", "resume/index.html", "resume.html", "hobbies/index.html"];
 const assets = new Set([".nojekyll", "favicon.png", "assets/apple-touch-icon.png"]);
 const anchors = new Map();
 
@@ -21,7 +21,7 @@ for (const page of pages) {
   for (const [, href] of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
     const url = new URL(href, "https://local.test/" + page);
     if (url.hostname !== "local.test") continue;
-    const file = url.pathname.slice(1);
+    const file = url.pathname.slice(1) + (url.pathname.endsWith("/") ? "index.html" : "");
     if (url.hash && !anchors.get(file)?.has(url.hash.slice(1))) {
       throw Error("Broken link in " + page + " to " + href);
     }
