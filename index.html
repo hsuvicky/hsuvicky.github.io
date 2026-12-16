@@ -1,609 +1,78 @@
 <!doctype html>
-<html data-refined="true" lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="Vicky Hsu is a Senior Director and AI Product Manager who builds and commercializes 0-to-1 enterprise AI products."
-    >
-    <meta name="theme-color" content="#f2f0ef" id="theme-color">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Vicky Hsu | AI Product Manager">
-    <meta
-      property="og:description"
-      content="Senior Director and AI Product Manager building useful, explainable enterprise AI products from strategy through commercialization."
-    >
-    <meta property="og:url" content="https://hsuvicky.github.io/">
-    <meta property="og:site_name" content="Vicky Hsu">
-    <title>Vicky Hsu</title>
-    <link rel="canonical" href="https://hsuvicky.github.io/">
-    <link rel="icon" href="/favicon.ico?v=20261111-face" sizes="any">
-    <link rel="icon" href="assets/favicon-32.png?v=20261111-face" type="image/png" sizes="32x32">
-    <link rel="icon" href="assets/favicon-16.png?v=20261111-face" type="image/png" sizes="16x16">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261111-face" sizes="180x180">
-    <link rel="stylesheet" href="styles.css?v=20261111-nav-bold1">
-    <script>
-      (() => {
-        try {
-          const saved = localStorage.getItem("theme");
-          const theme = saved || "light";
-          document.documentElement.dataset.theme = theme;
-          if (localStorage.getItem("wenchang-introduced") === "true") {
-            document.documentElement.dataset.wenchangSeen = "true";
-          }
-          const pageEnter = sessionStorage.getItem("page-transition");
-          if (pageEnter) {
-            document.documentElement.dataset.pageEnter = pageEnter;
-            sessionStorage.removeItem("page-transition");
-          }
-        } catch {
-          document.documentElement.dataset.theme = "light";
-        }
-      })();
-    </script>
-    <script src="script.js?v=20261111-curtain" defer></script>
-  <link rel="stylesheet" href="/refinements.css?v=48">
-<script src="/refinements.js?v=24" defer></script>
-<link rel="stylesheet" href="/curtain.css?v=4">
-<script src="/curtain.js?v=4" defer></script>
-<noscript><style>body,body.about-site{display:block;height:auto}main,body.about-site .about-page{height:auto;overflow:visible}.achievements>.section-shell{display:block;height:auto}.career-browser,.home-layout .career-browser{display:block}.career-content,.home-layout .career-content{overflow:visible}.career-entry[hidden],.career-entry [hidden],html .work-pages .work-panel[hidden]{display:block!important}.career-entry{margin-block:30px}.career-entry>.progression-period{display:block}.career-heading button,.career-years,.home-layout .career-years,.work-controls,.gallery-controls,.gallery-title-card,.gallery-card-select,.gallery-close{display:none!important}.work-panel,.work-panel:not(:first-child){display:block;height:auto;margin-block:40px}.about-page .gallery-section,.about-page .gallery-section .section-shell,.perspective-gallery{height:auto}.gallery-stage{position:static;perspective:none}.gallery-card{position:static;transform:none!important;opacity:1!important;width:100%;height:auto;margin:30px 0;pointer-events:auto}.gallery-card-layout{height:auto}.gallery-card-copy{opacity:1}</style></noscript>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vicky Hsu · AI Product Leader</title>
+  <meta name="description" content="Vicky Hsu, Senior Director at EY-Parthenon. Enterprise AI, knowledge graphs and product leadership in New York.">
+  <link rel="canonical" href="https://hsuvicky.github.io/">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="blobs.css">
+  <script src="script.js?v=27" defer></script>
+  <script src="blobs.js" defer></script>
 </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header>
+  <a class="logo" href="index.html">vicky <b>hsu</b><i>.</i></a>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Work</a>
+    <a href="about/index.html">About</a>
+    <a href="resume.html">Résumé</a>
+    <a href="https://www.linkedin.com/in/hsuvicky/">LinkedIn ↗</a>
+  </nav>
+  <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">◐</button>
+</header>
+<main id="main-content">
+<section class="intro">
+  <img class="portrait" src="assets/vicky-hsu-portrait.png" alt="Vicky Hsu" width="176" height="176">
+  <div>
+    <small>Senior Director · AI Product Management · EY-Parthenon</small>
+    <h1>I build AI products that show <em>how they reached an answer.</em></h1>
+    <p>I’m Vicky Hsu. I lead strategy, design and commercialization for an enterprise AI platform. I also help code the interface people use to check its reasoning.</p>
+  </div>
+</section>
 
-    <header class="site-header">
-      <nav class="site-nav" aria-label="Primary navigation">
-        <div class="brand">
-          <a class="wordmark" href="/" aria-label="Vicky Hsu, Home">
-            <span class="wordmark-full personal-wordmark">vicky <span>hsu</span><i aria-hidden="true">.</i></span>
-            <span class="wordmark-short" aria-hidden="true">VH</span>
-          </a>
-          <div class="blob-colony" data-blob-colony aria-label="Friendly blobs"></div>
-        </div>
-
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="primary-links"
-          aria-label="Open menu"
-        >
-          <span class="nav-toggle-lines" aria-hidden="true"></span>
-        </button>
-
-        <div class="nav-links" id="primary-links">
-          <div class="wenchang-nav" data-wenchang-nav>
-            <button
-              class="wenchang-nav-trigger"
-              type="button"
-              aria-expanded="false"
-              aria-controls="wenchang-tooltip"
-              aria-label="Learn about Wenchang Dijun"
-            >
-              <img
-                src="assets/wenchang-rider-transparent.png"
-                alt=""
-                width="757"
-                height="900"
-              >
-            </button>
-            <div class="wenchang-tooltip" id="wenchang-tooltip" hidden>
-              <p>
-                This is
-                <a
-                  href="https://commons.wikimedia.org/wiki/File:The_dragon%2C_image%2C_and_demon%3B_or%2C_The_three_religions_of_China-_Confucianism%2C_Buddhism%2C_and_Taoism%2C_giving_an_account_of_the_mythology%2C_idolatry%2C_and_demonolatry_of_the_Chinese_%281887%29_%2814597250540%29.jpg"
-                  target="_blank"
-                  rel="noreferrer"
-                >Wenchang Dijun (文昌帝君)</a>, a deity widely worshipped in Taiwan folk
-                religion. Students and professionals seek his guidance for academic success,
-                qualifications, and knowledge-based career advancement.
-              </p>
-            </div>
-          </div>
-          <a href="/" aria-current="page">Home</a>
-          <a href="/about/">About</a>
-        </div>
-
-      </nav>
-    </header>
-
-    <button class="curtain-pull" type="button" data-curtain-pull aria-label="Cat paw">
-      <svg class="curtain-paw" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
-        <defs>
-          <g id="curtain-paw-shape">
-            <rect x="-300" y="17" width="382" height="26" rx="13"/>
-            <ellipse cx="86" cy="30" rx="19" ry="18.5"/>
-            <circle class="paw-toe paw-toe-a" cx="102" cy="17.5" r="8"/>
-            <circle class="paw-toe paw-toe-b" cx="108.5" cy="30" r="8.5"/>
-            <circle class="paw-toe paw-toe-c" cx="102" cy="42.5" r="8"/>
-          </g>
-        </defs>
-        <use class="paw-outline" href="#curtain-paw-shape"/>
-        <use class="paw-fill" href="#curtain-paw-shape"/>
-        <path class="paw-pad" d="M76 30c0-6 4-10 8.500-10s7.500 4 7.500 10-3 10-7.500 10S76 36 76 30Z"/>
-        <ellipse class="paw-pad paw-toe paw-toe-a" cx="100.500" cy="19" rx="4" ry="3.400" transform="rotate(-30 100.500 19)"/>
-        <ellipse class="paw-pad paw-toe paw-toe-b" cx="106.500" cy="30" rx="3.600" ry="4"/>
-        <ellipse class="paw-pad paw-toe paw-toe-c" cx="100.500" cy="41" rx="4" ry="3.400" transform="rotate(30 100.500 41)"/>
-      </svg>
-    </button>
-
-    <main id="main-content">
-      <section class="achievements section ruled-section" id="achievements" aria-label="Timeline">
-        <div class="section-shell home-layout">
-<div class="career-rail">
-            <nav class="career-years" aria-label="Timeline year"></nav>
-            <div class="mode-pair" role="group" aria-label="Timeline mode">
-              <button type="button" data-timeline-mode="work" aria-pressed="true">Work</button>
-              <span class="mode-pair-sep" aria-hidden="true">\</span>
-              <button type="button" data-timeline-mode="life" aria-pressed="false">Life</button>
-            </div>
-          </div><aside class="career-browser"><img class="career-portrait" src="assets/vicky-hsu-portrait.png" alt="Portrait of Vicky Hsu" width="480" height="480"><div class="career-content"><article class="career-entry" data-year="2011" data-personal="true" hidden>
-                  <span class="progression-period">2011</span>
-                  
-                  <div class="progression-description" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-lol"
-                      src="assets/league-of-legends-logo.png"
-                      alt=""
-                      width="640"
-                      height="360"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">League of Legends</strong>
-                    <span class="progression-domain">Played my first game.</span>
-                  </div>
-                </article><article class="career-entry" data-year="2017" hidden>
-                  <span class="progression-period">2017</span>
-                  
-                  <div class="progression-description">
-                    <img
-                      class="progression-logo progression-logo-ey"
-                      src="assets/ey-logo.png"
-                      alt="EY"
-                      width="1280"
-                      height="1293"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Technology Consultant</strong>
-                    <span class="progression-grade">Intern</span>
-                    <span class="progression-domain">Robotic Process Automation</span>
-                  </div>
-                </article><article class="career-entry" data-year="2018" hidden>
-                  <span class="progression-period">2018</span>
-                  
-                  <div class="progression-description">
-                    <img
-                      class="progression-logo progression-logo-ey"
-                      src="assets/ey-logo.png"
-                      alt="EY"
-                      width="1280"
-                      height="1293"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Product Analyst</strong>
-                    <span class="progression-grade">Staff</span>
-                    <span class="progression-domain">Digital &amp; Emerging Technologies</span>
-                  </div>
-                  <div class="progression-personal-event" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-rank"
-                      src="assets/league-diamond-rank.png"
-                      alt=""
-                      width="256"
-                      height="256"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">League of Legends</strong>
-                    <span class="progression-domain">Reached Diamond for the first time.</span>
-                  </div>
-                </article><article class="career-entry" data-year="2020" hidden>
-                  <span class="progression-period">2020</span>
-                  
-                  <div class="progression-description">
-                    <img
-                      class="progression-logo progression-logo-ey"
-                      src="assets/ey-logo.png"
-                      alt="EY"
-                      width="1280"
-                      height="1293"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Technical Product Manager</strong>
-                    <span class="progression-grade">Senior</span>
-                    <span class="progression-domain">Digital &amp; Emerging Technologies</span>
-                  </div>
-                  <div class="progression-personal-event" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-twitch progression-logo-activity"
-                      src="assets/twitch-logo.svg"
-                      alt=""
-                      width="112"
-                      height="127"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Twitch</strong>
-                    <span class="progression-domain">
-                      Streamed games to 130 followers in three months chasing Affiliate,
-                      then stepped away.
-                    </span>
-                  </div>
-                </article><article class="career-entry" data-year="2023" hidden>
-                  <span class="progression-period">2023</span>
-                  
-                  <div class="progression-description">
-                    <img
-                      class="progression-logo progression-logo-ey"
-                      src="assets/ey-logo.png"
-                      alt="EY"
-                      width="1280"
-                      height="1293"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Senior Technical Product Manager</strong>
-                    <span class="progression-grade">Manager</span>
-                    <span class="progression-domain">Technology Solutions Delivery</span>
-                  </div>
-                </article><article class="career-entry" data-year="2024" data-personal="true" hidden>
-                  <span class="progression-period">2024</span>
-                  
-                  <div class="progression-description" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-form-flow"
-                      src="assets/form-and-flow-logo.png"
-                      alt=""
-                      width="480"
-                      height="500"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Form + Flow</strong>
-                    <span class="progression-grade">Karma Yogi</span>
-                    <span class="progression-domain">Volunteered for two years.</span>
-                  </div>
-                  <div class="progression-personal-event" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-activity career-craft-icon"
-                      src="assets/career-boxing.svg"
-                      alt=""
-                      width="96"
-                      height="64"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Boxing</strong>
-                    <span class="progression-domain">
-                      Took up training, then paused to recover from knee and shoulder
-                      injuries.
-                    </span>
-                  </div>
-                </article><article class="career-entry" data-year="2025" hidden>
-                  <span class="progression-period">2025</span>
-                  
-                  <div class="progression-description">
-                    <img
-                      class="progression-logo progression-logo-parthenon"
-                      src="assets/ey-parthenon-logo.png"
-                      alt="EY-Parthenon"
-                      width="3840"
-                      height="1236"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">AI Product Manager</strong>
-                    <span class="progression-grade">Director</span>
-                    <span class="progression-domain">Growth Platforms Neuro-Symbolic AI</span>
-                  </div>
-                  <div class="progression-career-event progression-education-event">
-                    <img
-                      class="progression-logo progression-logo-nyu"
-                      src="assets/nyu-stern-logo.png"
-                      alt="NYU Stern"
-                      width="640"
-                      height="304"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">MBA</strong>
-                    <span class="progression-grade">Part-time</span>
-                    <span class="progression-domain">Started attending NYU Stern School of Business in 2025.</span>
-                  </div>
-                  <div class="progression-personal-event" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-activity"
-                      src="assets/baldurs-gate-logo.png"
-                      alt=""
-                      width="457"
-                      height="191"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Baldur's Gate</strong>
-                    <span class="progression-domain">Began a weekly campaign with college friends.</span>
-                  </div>
-                  <div class="progression-personal-event" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-activity career-craft-icon"
-                      src="assets/career-casting.svg"
-                      alt=""
-                      width="96"
-                      height="64"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Lost-wax casting</strong>
-                    <span class="progression-domain">
-                      Carved and cast my first ring in a three-hour workshop.
-                    </span>
-                  </div>
-                  <div class="progression-personal-event" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-activity career-craft-icon"
-                      src="assets/career-flameworking.svg"
-                      alt=""
-                      width="96"
-                      height="64"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Flameworking</strong>
-                    <span class="progression-domain">
-                      Made my first borosilicate flowers, with mixed results, then soft-glass
-                      beads.
-                    </span>
-                  </div>
-                </article><article class="career-entry" data-year="2026" hidden>
-                  <span class="progression-period">2026</span>
-                  
-                  <div class="progression-description">
-                    <img
-                      class="progression-logo progression-logo-parthenon"
-                      src="assets/ey-parthenon-logo.png"
-                      alt="EY-Parthenon"
-                      width="3840"
-                      height="1236"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">AI Product Manager</strong>
-                    <span class="progression-grade">Senior Director</span>
-                    <span class="progression-domain">Growth Platforms Neuro-Symbolic AI</span>
-                  </div>
-                  <div class="progression-personal-event" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-rank"
-                      src="assets/league-diamond-rank.png"
-                      alt=""
-                      width="256"
-                      height="256"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">League of Legends</strong>
-                    <span class="progression-domain">Returned to Diamond and reached my highest rank to date.</span>
-                  </div>
-                  <div class="progression-personal-event" data-hobby-content aria-hidden="true">
-                    <img
-                      class="progression-logo progression-logo-activity career-craft-icon"
-                      src="assets/career-beadmaking.svg"
-                      alt=""
-                      width="96"
-                      height="64"
-                      loading="lazy"
-                    >
-                    <strong class="progression-role">Glass beadmaking</strong>
-                    <span class="progression-domain">Went back for a second soft-glass class.</span>
-                  </div>
-                </article></div></aside><div class="work-pages">                <article class="work-panel" data-work-panel="0">
-            <div class="case-lead">
-              <h3 id="enterprise-ai-heading">Enterprise neurosymbolic AI platform</h3>
-            </div>
-            <div class="case-copy">
-              <p class="case-purpose">
-                Turning complex enterprise knowledge and policy into explainable,
-                configurable decision support.
-              </p>
-              <dl class="case-glance">
-                <div>
-                  <dt>My role</dt>
-                  <dd>
-                    I lead product strategy, roadmap and commercialization for an
-                    enterprise neurosymbolic AI platform, from early pilots through
-                    internal scale and client deployment.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Current state</dt>
-                  <dd>
-                    Moving through enterprise pilot preparation, internal scale, and
-                    client commercialization.
-                  </dd>
-                </div>
-              </dl>
-              <details class="case-disclosure">
-                <summary>
-                  <span>Notes</span>
-                  <span aria-hidden="true"></span>
-                </summary>
-                <dl class="case-details">
-                  <div>
-                    <dt>Problem</dt>
-                    <dd>
-                      Enterprise decisions sit across documents, structured knowledge,
-                      business rules, and institutional context. A usable product has to
-                      connect them without hiding the reasoning.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Approach</dt>
-                    <dd>
-                      Combine ontologies, knowledge graphs, configurable rules, document
-                      ingestion and OCR, and AI/ML in explainable workflows.
-                    </dd>
-                  </div>
-                </dl>
-              </details>
-            </div>
-          </article><article class="work-panel" data-work-panel="2" hidden>
-            <div class="case-lead">
-              <h3>Knowledge graph &amp; enterprise data platform</h3>
-            </div>
-            <div class="case-copy">
-              <p class="case-purpose">
-                Audit and traceability through an enterprise knowledge graph.
-              </p>
-              <dl class="case-glance">
-                <div>
-                  <dt>My role</dt>
-                  <dd>
-                    Owned the roadmap for an audit and traceability product spanning
-                    120 domains, 420 concepts, and 4,000+ data elements.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Current state</dt>
-                  <dd>
-                    Lineage is visible so auditors can follow data from source to
-                    critical reports.
-                  </dd>
-                </div>
-              </dl>
-              <details class="case-disclosure">
-                <summary>
-                  <span>Notes</span>
-                  <span aria-hidden="true"></span>
-                </summary>
-                <dl class="case-details">
-                  <div>
-                    <dt>Problem</dt>
-                    <dd>
-                      Auditors could not follow data from source to the reports that
-                      matter.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Approach</dt>
-                    <dd>
-                      A knowledge graph that made lineage visible across domains,
-                      concepts, and data elements.
-                    </dd>
-                  </div>
-                </dl>
-              </details>
-            </div>
-          </article><article class="work-panel" data-work-panel="3" hidden>
-            <div class="case-lead">
-              <h3>Digital experience &amp; marketing technology</h3>
-            </div>
-            <div class="case-copy">
-              <p class="case-purpose">
-                Performance, attribution, and data quality across the digital stack.
-              </p>
-              <dl class="case-glance">
-                <div>
-                  <dt>My role</dt>
-                  <dd>
-                    Led four agile teams through Adobe Experience Cloud and Snowflake
-                    migrations.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Current state</dt>
-                  <dd>
-                    Page loads cut 25%; 70+ Maxymiser tags on Adobe Target; 25+
-                    validation rules defined.
-                  </dd>
-                </div>
-              </dl>
-              <details class="case-disclosure">
-                <summary>
-                  <span>Notes</span>
-                  <span aria-hidden="true"></span>
-                </summary>
-                <dl class="case-details">
-                  <div>
-                    <dt>Problem</dt>
-                    <dd>
-                      Performance, attribution, and data quality had to hold through
-                      platform migrations.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Approach</dt>
-                    <dd>
-                      Adobe Experience Cloud and Snowflake migrations, Maxymiser tags
-                      moved to Adobe Target, and validation rules to protect data quality.
-                    </dd>
-                  </div>
-                </dl>
-              </details>
-            </div>
-          </article><article class="work-panel" data-work-panel="4" hidden>
-            <div class="case-lead">
-              <h3>Syndicated Loans Platform</h3>
-            </div>
-            <div class="case-copy">
-              <p class="case-purpose">
-                A 0→1 platform for a client-estimated $500M+ opportunity.
-              </p>
-              <dl class="case-glance">
-                <div>
-                  <dt>My role</dt>
-                  <dd>
-                    Led 0→1 strategy and delivery of 25+ features.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Current state</dt>
-                  <dd>
-                    Validated with four institutions in five weeks.
-                  </dd>
-                </div>
-              </dl>
-              <details class="case-disclosure">
-                <summary>
-                  <span>Notes</span>
-                  <span aria-hidden="true"></span>
-                </summary>
-                <dl class="case-details">
-                  <div>
-                    <dt>Problem</dt>
-                    <dd>
-                      Thirty-plus stakeholders needed a common data model.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Approach</dt>
-                    <dd>
-                      Align the data model and deliver 25+ features against a
-                      client-estimated $500M+ opportunity.
-                    </dd>
-                  </div>
-                </dl>
-              </details>
-            </div>
-          </article><div class="work-controls"><button type="button" data-work-previous aria-label="Previous project">←</button><button type="button" data-work-next aria-label="Next project">→</button></div></div>
-        </div>
-      </section>
-
-    </main>
-
-    <footer class="site-footer">
-      <div class="section-shell">
-        <div class="footer-actions" aria-label="Footer actions">
-          <a
-            class="footer-linkedin"
-            href="https://www.linkedin.com/in/hsuvicky/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Visit Vicky Hsu on LinkedIn"
-          >
-            <img src="assets/linkedin-icon.png" alt="" width="512" height="512" loading="lazy">
-            <span class="visually-hidden">(opens in a new tab)</span>
-          </a>
-          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="3.5"/>
-              <path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6m11 11 1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6m11-11 1.6-1.6"/>
-            </svg>
-            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15Z"/>
-            </svg>
-            <span class="visually-hidden">Change color theme</span>
-          </button>
-        </div>
+<section id="achievements">
+  <h2>Selected work</h2>
+  <details id="enterprise-ai">
+    <summary><span>Enterprise AI</span>Took a reasoning platform from concept to MVP with human review built in.</summary>
+    <div class="story">
+      <h3>Where should AI hand things back to a person?</h3>
+      <p>A team can agree on a policy and still disagree on how to apply it. I lead the roadmap for a neurosymbolic AI platform that lets experts settle those questions before a rule affects a decision.</p>
+      <p>AI drafts definitions and rules from documents. Experts can correct the draft before they have live data. Once they connect a source, they can test calculations and see which facts and rules led to each result.</p>
+      <p>I work with engineering, AI and design on that review process, from the interface to approval workflows and release testing.</p>
+      <div class="demo" hidden>
+        <small>Try a fictional example</small>
+        <p>A studio requires a second approval for orders over $500. Change the order amount to see why the next step changes.</p>
+        <label for="amount">Order amount</label>
+        <input id="amount" type="range" min="250" max="750" step="25" value="525">
+        <output for="amount"></output>
       </div>
-    </footer>
-  </body>
+    </div>
+  </details>
+  <details id="audit">
+    <summary><span>Knowledge graphs</span>Helped 50+ users cut manual data lookup time by 40%.</summary>
+    <div class="story"><p>Auditors needed to work backward from a figure in a report to its source. I owned the roadmap for a knowledge graph connecting 420 business concepts to 4,000+ data elements across 120 domains. Auditors could follow those relationships across systems.</p></div>
+  </details>
+  <details id="lending">
+    <summary><span>Syndicated lending</span>Integrated a lending platform across four institutions in five weeks.</summary>
+    <div class="story"><p>More than 30 stakeholders needed a common way to describe a loan. I led product strategy and worked with a seven-person engineering team to deliver an MVP with over 25 features built around a shared data model.</p></div>
+  </details>
+  <details id="experience">
+    <summary><span>Digital experience</span>Led four teams through a migration that cut page load times by 25%.</summary>
+    <div class="story"><p>We needed to keep marketing attribution reliable while moving to Adobe Experience Cloud and Snowflake. My teams migrated over 70 experiment tags to Adobe Target and defined more than 25 checks for data quality.</p></div>
+  </details>
+</section>
+<p class="aside">After hours, I make glass beads, play League and <a href="about/index.html#projects">build apps</a>.</p>
+</main>
+<footer>
+  <div class="blob-colony" data-blob-colony aria-label="Friendly blobs"></div>
+  <details class="charm">
+    <summary aria-label="About Wenchang Dijun"><img src="assets/wenchang-rider-transparent.png" alt="Wenchang Dijun" width="34" height="40"></summary>
+    <p><a href="https://commons.wikimedia.org/wiki/File:The_dragon%2C_image%2C_and_demon%3B_or%2C_The_three_religions_of_China-_Confucianism%2C_Buddhism%2C_and_Taoism%2C_giving_an_account_of_the_mythology%2C_idolatry%2C_and_demonolatry_of_the_Chinese_%281887%29_%2814597250540%29.jpg">Wenchang Dijun (文昌帝君)</a> is a deity people in Taiwan turn to for help with school and careers. A little luck for anyone visiting.</p>
+  </details>
+</footer>
+</body>
 </html>

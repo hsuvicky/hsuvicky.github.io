@@ -24,8 +24,8 @@ A named personal site for a specific AI product leader, not a template “AI fou
 
 - Live site: GitHub Pages from this repo (user site for `hsuvicky.github.io`).
 - Local: static file server from the repo root (`python3 -m http.server 8000`).
-- Surfaces today: `/` career timeline (home), `/about/` interests and projects, `/hobbies/` redirect to About, `/resume.html` resume preview.
-- Interactive pieces to keep in play as design material: career/hobbies year browser, Wenchang Dijun nav, blob colony, theme toggle, about gallery, refinements overlay.
+- Home shows selected work, About includes projects and hobbies, and resume.html is printable.
+- Keep the interactive work examples, Wenchang Dijun, blob colony and theme toggle.
 
 ## Capabilities and Constraints
 
@@ -44,7 +44,7 @@ A named personal site for a specific AI product leader, not a template “AI fou
 
 ## Evidence on Hand
 
-- Home career timeline with verified roles (EY and later employers as encoded in `index.html`), plus personal/hobby beats (League of Legends, Twitch, etc.).
+- Selected work, career progression and personal interests are distributed across the three pages.
 - About page: interests, project cards (including MonkEV App Store link and Beli profile), LinkedIn `https://www.linkedin.com/in/hsuvicky/`.
 - Assets in `assets/` (portrait treatment, logos, favicons, Wenchang image).
 - Resume preview at `resume.html`.

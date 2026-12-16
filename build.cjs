@@ -1,10 +1,31 @@
-const fs=require('node:fs');const path=require('node:path');
-const root=__dirname;const dist=path.join(root,'dist');fs.mkdirSync(dist,{recursive:true});
-for(const file of ['index.html','refinements.css','refinements.js','curtain.css','curtain.js','styles.css','script.js','resume.html','assets','about','hobbies','.nojekyll'])fs.cpSync(path.join(root,file),path.join(dist,file),{recursive:true});
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-for(const m of html.matchAll(/(?:src|href)="(\/[^"#]*)"/g)){if(!fs.existsSync(path.join(dist,m[1].split('?')[0])))throw new Error('Missing asset: '+m[1]);}
-const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);if(new Set(ids).size!==ids.length)throw new Error('Duplicate IDs');
-for(const m of html.matchAll(/href="#([^"]+)"/g)){if(!ids.includes(m[1]))throw new Error('Missing anchor '+m[1]);}
-console.log('Static site prepared; local assets and navigation anchors verified.');
+// Optional preflight for the static site. GitHub Pages serves the source directly.
+const fs = require("node:fs");
+const path = require("node:path");
+const dist = path.join(__dirname, "dist");
+const pages = ["index.html", "about/index.html", "resume.html", "hobbies/index.html"];
+const assets = new Set([".nojekyll", "favicon.png", "assets/apple-touch-icon.png"]);
+const anchors = new Map();
 
+for (const page of pages) {
+  const html = fs.readFileSync(path.join(__dirname, page), "utf8");
+  const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]);
+  if (ids.length !== new Set(ids).size) throw Error("Duplicate ID in " + page);
+  anchors.set(page, new Set(ids));
+}
 
+for (const page of pages) {
+  const html = fs.readFileSync(path.join(__dirname, page), "utf8");
+  for (const [, href] of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
+    const url = new URL(href, "https://local.test/" + page);
+    if (url.hostname !== "local.test") continue;
+    const file = url.pathname.slice(1);
+    if (url.hash && !anchors.get(file)?.has(url.hash.slice(1))) {
+      throw Error("Broken link in " + page + " to " + href);
+    }
+    assets.add(file);
+  }
+}
+for (const file of new Set([...pages, ...assets])) {
+  fs.cpSync(path.join(__dirname, file), path.join(dist, file));
+}
+console.log("Checked links and copied pages and assets to dist.");
