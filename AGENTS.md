@@ -60,7 +60,8 @@ Use a single descriptive heading. No eyebrow headings, uppercase labels above he
 
 - Inspirational LinkedIn language, corporate marketing copy, personal branding clichés and artificial profundity.
 - Forced wit, excessive sass, manufactured relatability and tying hobbies to professional skills.
-- Em dashes, excessive punctuation, formulaic AI sentences, contrastive framing such as “It's not X, it's Y,” dramatic fragments, rhythmic three-part lists and generic closing summaries.
+- Never use interpuncts or em dashes in site copy, browser titles or print layouts. Use spacing for distinct fields and “to” for date ranges. Keep hyphens in names like EY-Parthenon.
+- Excessive punctuation, formulaic AI sentences, contrastive framing such as “It's not X, it's Y,” dramatic fragments, rhythmic three-part lists and generic closing summaries.
 - “At the intersection of,” “deeply passionate,” “when I'm not,” “my journey,” “fuel my curiosity,” “constantly evolving,” “intentional,” “grounded in,” “driven by” and “a little bit of everything.”
 
 ### Before committing any copy

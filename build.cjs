@@ -8,6 +8,9 @@ const anchors = new Map();
 
 for (const page of pages) {
   const html = fs.readFileSync(path.join(__dirname, page), "utf8");
+  if (/[\u00b7\u2014]|&(?:middot|centerdot|mdash|#0*(?:183|8212)|#x0*(?:b7|2014));/i.test(html)) {
+    throw Error("Remove interpuncts and em dashes from " + page);
+  }
   const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]);
   if (ids.length !== new Set(ids).size) throw Error("Duplicate ID in " + page);
   anchors.set(page, new Set(ids));
