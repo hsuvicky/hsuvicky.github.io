@@ -30,7 +30,6 @@ if (demo) {
   const method = demo.querySelector("#method");
   const shipping = demo.querySelector("#shipping");
   const graph = demo.querySelector(".graph");
-  const comparison = demo.querySelector("#comparison");
   const fee = demo.querySelector("#fee");
   const math = demo.querySelector("#math");
   const decision = demo.querySelector("#decision");
@@ -45,7 +44,6 @@ if (demo) {
     math.textContent = shipping.checked
       ? "$" + subtotal + " + $" + cost + " = $" + total
       : "$" + subtotal + " excluding shipping";
-    comparison.textContent = total > limit ? "over $500" : total === limit ? "at the $500 limit" : "under $500";
     decision.textContent = total > limit ? "2 approvals" : "1 approval";
 
     if (!event || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -53,8 +51,8 @@ if (demo) {
       part.getAnimations().forEach(animation => animation.cancel());
       if (!shipping.checked && (part.id === "shipping-edge" || part.hasAttribute("data-shipping"))) continue;
       const pulse = part.matches("path")
-        ? { stroke: "var(--pulse)", strokeWidth: "3.5px" }
-        : { boxShadow: "0 0 0 3px var(--pulse)" };
+        ? { stroke: "var(--pulse)", strokeWidth: "2.8px" }
+        : { color: "var(--pulse)", backgroundColor: "var(--wash)" };
       part.animate([{}, pulse, {}], {
         duration: 520, delay: Number(part.dataset.step) * 110, easing: "ease-in-out"
       });
@@ -219,4 +217,25 @@ if (personMap) {
     if (index === 0) select(group);
   });
   personMap.hidden = false;
+}
+
+// The example lender holds a quarter of each facility.
+const views = document.querySelector(".loan-views");
+if (views) {
+  const table = document.querySelector(".loans");
+  const buttons = views.querySelectorAll("button");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const lender = button.dataset.view === "lender";
+      for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+      for (const cell of table.querySelectorAll("[data-facility]")) {
+        const amount = Number(cell.dataset.facility) * (lender ? 0.25 : 1);
+        cell.textContent = "$" + amount + "M";
+      }
+      table.caption.textContent = lender
+        ? "Sample portfolio showing a 25% lender share"
+        : "Sample portfolio showing full facility amounts";
+    });
+  }
+  views.hidden = false;
 }
