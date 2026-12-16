@@ -27,14 +27,36 @@ revealProject();
 
 const demo = document.querySelector(".demo");
 if (demo) {
+  const method = demo.querySelector("#method");
   const shipping = demo.querySelector("#shipping");
-  const result = demo.querySelector("output");
-  function explain() {
-    result.textContent = shipping.checked
-      ? "$515 exceeds the $500 limit, so the order needs 2 approvals."
-      : "$490 falls below the $500 limit, so the order needs 1 approval.";
+  const service = demo.querySelector("#service");
+  const fee = demo.querySelector("#fee");
+  const math = demo.querySelector("#math");
+  const decision = demo.querySelector("#decision");
+  const subtotal = 490;
+  const limit = 500;
+
+  function explain(event) {
+    const cost = Number(method.value);
+    const total = subtotal + (shipping.checked ? cost : 0);
+    service.textContent = method.selectedOptions[0].textContent;
+    fee.textContent = "$" + cost;
+    math.textContent = shipping.checked
+      ? "$" + subtotal + " + $" + cost + " = $" + total
+      : "$" + subtotal + " excluding shipping";
+    decision.textContent = total > limit ? "2 approvals" : "1 approval";
+
+    if (!event || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const steps = event.target === method ? [service, fee, math, decision] : [math, decision];
+    steps.forEach((step, index) => {
+      step.getAnimations().forEach(animation => animation.cancel());
+      step.animate([{ opacity: 0.45 }, { opacity: 1 }], {
+        duration: 220, delay: index * 85, easing: "ease-out", fill: "backwards"
+      });
+    });
   }
-  shipping.addEventListener("change", explain);
+
+  demo.addEventListener("change", explain);
   explain();
   demo.hidden = false;
 }

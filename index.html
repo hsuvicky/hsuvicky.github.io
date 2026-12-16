@@ -7,9 +7,9 @@
   <meta name="description" content="Vicky Hsu, Senior Director at EY-Parthenon. Enterprise AI, knowledge graphs and product leadership in New York.">
   <link rel="canonical" href="https://hsuvicky.github.io/">
   <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=37">
   <link rel="stylesheet" href="blobs.css?v=32">
-  <script src="script.js?v=36" defer></script>
+  <script src="script.js?v=37" defer></script>
   <script src="blobs.js?v=32" defer></script>
 </head>
 <body>
@@ -39,13 +39,30 @@
     <summary><span>Enterprise AI</span>We help teams see which facts and policies led to a decision.</summary>
     <div class="story">
       <p>We designed the platform to work across industries. An insurance company reviewing a claim and a manufacturer evaluating a supplier can use the same underlying technology, each with their own data, terminology and business rules.</p>
-      <p>Suppose an order over $500 needs 2 approvals. Does shipping count toward the $500? The policy might say “order total,” but the database has several totals.</p>
-      <p>That’s where the ontology comes in. It defines what an order is, how it relates to its line items and which calculation counts as the total. We use AI to draft those definitions and rules from documents. The people who own the policy can correct them before testing them against live data.</p>
-      <p>I set the roadmap for how teams build and approve these models. We keep earlier versions so someone reviewing a decision can see which rules applied at the time.</p>
-      <div class="demo" hidden>
-        <label><input type="checkbox" id="shipping" checked> Include $25 shipping in a $490 order</label>
-        <output for="shipping"></output>
-      </div>
+      <p>An ontology defines what things mean and how they relate. Our platform uses AI to draft one from documents. Policy owners can correct the definitions and test the rules against live data.</p>
+      <p>I set the roadmap for how teams build and approve these models. We keep earlier versions so you can trace a decision back to the rules in effect at the time.</p>
+      <section class="demo" hidden aria-labelledby="example-title">
+        <h3 id="example-title">Does shipping change the approval?</h3>
+        <p>In this example, orders over $500 need 2 approvals. All other orders need 1.</p>
+        <table aria-label="Order facts expressed as semantic triples">
+          <thead><tr><th scope="col">Subject</th><th scope="col">Predicate</th><th scope="col">Object</th></tr></thead>
+          <tbody>
+            <tr><td>Order 42</td><td>has subtotal</td><td>$490</td></tr>
+            <tr><td>Order 42</td><td>ships via</td><td>
+              <select id="method" aria-label="Shipping method">
+                <option value="25">Express</option>
+                <option value="10">Standard</option>
+              </select>
+            </td></tr>
+            <tr><td><strong id="service">Express</strong></td><td>costs</td><td id="fee">$25</td></tr>
+          </tbody>
+        </table>
+        <label><input type="checkbox" id="shipping" checked> Count shipping toward the limit</label>
+        <output for="method shipping" aria-live="polite" aria-atomic="true">
+          <span id="math">$490 + $25 = $515</span>
+          <strong id="decision">2 approvals</strong>
+        </output>
+      </section>
     </div>
   </details>
   <details id="audit">
