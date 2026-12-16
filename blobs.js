@@ -121,6 +121,7 @@ function setupBlobColony() {
     const blob = createBlobElement(sizeIndex);
     const body = blob.querySelector("[data-blob-body]");
     const path = blob.querySelector("[data-blob-path]");
+    blob.style.setProperty("--blink-period", (3.1 + Math.random() * 1.4) + "s");
     colony.appendChild(blob);
 
     let regenerateTimer = 0;
@@ -546,7 +547,7 @@ function setupBlobColony() {
     function scheduleArmWave() {
       window.clearTimeout(armTimer);
       if (reducedMotion.matches) return;
-      armTimer = window.setTimeout(startArmWave, ARM_INTERVAL_MS);
+      armTimer = window.setTimeout(startArmWave, ARM_INTERVAL_MS * (0.8 + Math.random() * 0.4));
     }
 
     function finishArmHide() {
@@ -562,7 +563,9 @@ function setupBlobColony() {
     }
 
     function startArmWave() {
-      if (blob.dataset.state !== "idle") {
+      // Only the outer hand has room to wave without covering a neighbor.
+      if (blob.nextElementSibling || blob.dataset.state !== "idle" ||
+          blob.dataset.scare === "true" || squintOn || morph.dent > 0.12) {
         scheduleArmWave();
         return;
       }
@@ -680,7 +683,7 @@ function setupBlobColony() {
         }
       }
 
-      if (active && armState === "waving" && (scared || morph.dent > 0.12 || morph.squash > 0.12)) {
+      if (active && armState === "waving" && (blob.nextElementSibling || scared || morph.dent > 0.12 || morph.squash > 0.12)) {
         tuckArm();
       }
 
@@ -746,7 +749,7 @@ function setupBlobColony() {
     } else {
       setState("idle");
       if (!reducedMotion.matches) {
-        armTimer = window.setTimeout(startArmWave, 1200 + sizeIndex * 180);
+        armTimer = window.setTimeout(startArmWave, 1200 + sizeIndex * 260);
       }
     }
 

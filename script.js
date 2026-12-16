@@ -45,46 +45,79 @@ if (demo) {
   demo.hidden = false;
 }
 
-// Play the short lead-in once per visit, then hold the original jump still.
+// Keep the still loaded behind the full clip so the handoff never reloads media.
 const jump = document.getElementById("contact-gallery");
 if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const video = jump.querySelector("video");
   const link = jump.querySelector("a");
-  const key = "about-jump-complete";
-  let seen = false;
-  try { seen = sessionStorage.getItem(key) === "1"; } catch {}
+  const still = jump.querySelector("img");
+  const apex = 8.05;
+  const label = link.textContent;
+  let frame;
+  let playing = false;
+  let started = false;
+  let stallTimer;
+  function checkBuffering() {
+    clearTimeout(stallTimer);
+    stallTimer = setTimeout(finish, 6000);
+  }
 
   function finish() {
-    if (!jump.classList.contains("playing")) return;
-    jump.classList.remove("playing");
+    if (!playing) return;
+    playing = false;
+    cancelAnimationFrame(frame);
+    clearTimeout(stallTimer);
     video.pause();
-    video.removeAttribute("src");
-    video.load();
-    try { sessionStorage.setItem(key, "1"); } catch {}
-    const text = link.textContent;
-    link.setAttribute("aria-label", text);
-    link.replaceChildren(...Array.from(text, (character, index) => {
+    jump.classList.remove("pending");
+    // If the still is late, retain the paused frame until it is ready.
+    if (still.naturalWidth || video.readyState < 2) jump.classList.remove("playing");
+    link.setAttribute("aria-label", label);
+    link.replaceChildren(...Array.from(label, (character, index) => {
       const letter = document.createElement("span");
       letter.textContent = character === " " ? "\u00a0" : character;
-      letter.style.animation = "hop 500ms " + index * 22 + "ms ease-out";
+      letter.style.animation = "hop 600ms " + index * 28 + "ms ease-out";
       return letter;
     }));
   }
 
   function watch() {
-    if (!jump.classList.contains("playing")) return;
-    if (video.currentTime >= 8.05 || video.ended) finish();
-    else requestAnimationFrame(watch);
+    if (!playing) return;
+    if (video.currentTime >= apex || video.ended) finish();
+    else frame = requestAnimationFrame(watch);
   }
 
+  still.addEventListener("load", () => {
+    if (!playing) jump.classList.remove("playing");
+  });
+  video.addEventListener("waiting", checkBuffering);
+  video.addEventListener("playing", () => {
+    clearTimeout(stallTimer);
+    if (playing) jump.classList.add("playing");
+  });
+  video.addEventListener("error", finish);
+  video.addEventListener("ended", finish);
+  link.addEventListener("focus", finish);
+
   const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    jump.classList.add("playing");
-    video.currentTime = 4.6;
-    video.playbackRate = 1.25;
+    if (!entry.isIntersecting) {
+      started = false;
+      playing = false;
+      clearTimeout(stallTimer);
+      cancelAnimationFrame(frame);
+      video.pause();
+      jump.classList.remove("playing");
+      jump.classList.add("pending");
+      return;
+    }
+    if (entry.intersectionRatio < 0.4 || started) return;
+    started = true;
+    playing = true;
+    jump.classList.add("pending");
+    checkBuffering();
+    video.muted = true;
+    video.playbackRate = 1.75;
+    if (video.currentTime > 0) video.currentTime = 0;
     video.play().then(watch).catch(finish);
-    setTimeout(finish, 4800);
-  }, { threshold: 0.32 });
-  if (!seen) observer.observe(jump);
+  }, { threshold: [0, 0.4] });
+  observer.observe(jump);
 }

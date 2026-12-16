@@ -1,3 +1,6 @@
+:root { --blob-arm: #1a1f1c }
+:root.dark { --blob-arm: #f4f1e5 }
+
 .blob-colony {
   position: relative;
   z-index: 2;
@@ -185,7 +188,8 @@
   opacity: 0;
   pointer-events: none;
   /* Tucked down behind the body when hidden. */
-  transform: translate(-8px, 5px) rotate(74deg);
+  transform: rotate(48deg) scale(.38);
+  transition: transform 420ms ease-in, opacity 200ms 170ms ease-in;
   transform-origin: 5% 39%;
 }
 
@@ -218,34 +222,21 @@
 }
 
 .blob[data-arm="waving"] .blob-arm {
-  z-index: 0;
   opacity: 1;
-  /* Lower side-wave: upper arm out/down, forearm hinged up. */
-  transform: translate(0, 1px) rotate(22deg);
-  transition: opacity 120ms ease;
+  transform: rotate(-12deg);
+  transition: transform 340ms cubic-bezier(.2,.8,.3,1.18), opacity 130ms ease-out;
 }
 
 .blob[data-arm="waving"] .blob-arm-wave {
-  animation: blob-arm-wave 0.7s ease-in-out 2;
+  animation: blob-arm-wave 1.4s ease-in-out;
 }
 
 .blob[data-arm="waving"] .blob-arm-fore {
-  animation: blob-arm-fore-wave 0.7s ease-in-out 2;
+  animation: blob-arm-fore-wave 1.4s ease-in-out;
 }
 
 .blob[data-arm="waving"] .blob-arm-hand {
-  animation: blob-fingers-wave 0.7s ease-in-out 2;
-}
-
-.blob[data-arm="tucking"] .blob-arm {
-  z-index: 0;
-  animation: blob-arm-tuck 0.48s ease-in forwards;
-}
-
-.blob[data-arm="hidden"] .blob-arm {
-  z-index: 0;
-  opacity: 0;
-  transform: translate(-8px, 5px) rotate(74deg);
+  animation: blob-fingers-wave 1.4s ease-in-out;
 }
 
 .blob[data-state="startled"] .blob-arm,
@@ -275,7 +266,7 @@
 }
 
 .blob[data-state="idle"]:not([data-squint="true"]) .blob-eye {
-  animation: blob-blink 3.6s ease-in-out infinite;
+  animation: blob-blink var(--blink-period, 3.6s) ease-in-out infinite;
 }
 
 .blob[data-state="idle"][data-scare="true"] .blob-eye {
@@ -602,88 +593,37 @@
   }
 }
 
+/* The elbow leads, the wrist follows and the second sweep is smaller. */
 @keyframes blob-arm-wave {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  25% {
-    transform: rotate(-6deg);
-  }
-
-  50% {
-    transform: rotate(8deg);
-  }
-
-  75% {
-    transform: rotate(-5deg);
-  }
-
-  100% {
-    transform: rotate(0deg);
-  }
+  0%, 100% { transform: rotate(0deg) }
+  23% { transform: rotate(-9deg) }
+  42% { transform: rotate(2deg) }
+  62% { transform: rotate(-6deg) }
+  81% { transform: rotate(1deg) }
 }
-
 @keyframes blob-arm-fore-wave {
-  /* Elbow hinge does most of the wave. */
-  0% {
-    transform: rotate(10deg);
-  }
-
-  25% {
-    transform: rotate(-20deg);
-  }
-
-  50% {
-    transform: rotate(26deg);
-  }
-
-  75% {
-    transform: rotate(-16deg);
-  }
-
-  100% {
-    transform: rotate(10deg);
-  }
+  0%, 100% { transform: rotate(10deg) }
+  27% { transform: rotate(-32deg) }
+  46% { transform: rotate(18deg) }
+  66% { transform: rotate(-23deg) }
+  85% { transform: rotate(13deg) }
 }
-
 @keyframes blob-fingers-wave {
-  0% {
-    transform: rotate(-6deg);
-  }
-
-  25% {
-    transform: rotate(12deg);
-  }
-
-  50% {
-    transform: rotate(-10deg);
-  }
-
-  75% {
-    transform: rotate(10deg);
-  }
-
-  100% {
-    transform: rotate(-4deg);
-  }
+  0%, 100% { transform: rotate(0deg) }
+  31% { transform: rotate(-13deg) }
+  50% { transform: rotate(10deg) }
+  70% { transform: rotate(-9deg) }
+  89% { transform: rotate(5deg) }
 }
 
-@keyframes blob-arm-tuck {
-  0% {
-    opacity: 1;
-    transform: translate(0, 1px) rotate(22deg);
-  }
-
-  55% {
-    opacity: 1;
-    transform: translate(-6px, 3px) rotate(48deg);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-8px, 5px) rotate(74deg);
-  }
+.blob[data-state="idle"][data-squint="true"] .blob-body {
+  animation: blob-flinch 380ms ease-out;
+}
+@keyframes blob-flinch {
+  20% { transform: skewX(4deg) }
+  44% { transform: skewX(-3deg) }
+  68% { transform: skewX(2deg) }
+  86% { transform: skewX(-1deg) }
 }
 
 @keyframes blob-rise-shake {
