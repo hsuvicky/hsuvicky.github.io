@@ -56,17 +56,12 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
   let frame;
   let playing = false;
   let started = false;
-  let stallTimer;
-  function checkBuffering() {
-    clearTimeout(stallTimer);
-    stallTimer = setTimeout(finish, 6000);
-  }
+  let visit = 0;
 
   function finish() {
     if (!playing) return;
     playing = false;
     cancelAnimationFrame(frame);
-    clearTimeout(stallTimer);
     video.pause();
     jump.classList.remove("pending");
     // If the still is late, retain the paused frame until it is ready.
@@ -89,10 +84,11 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
   still.addEventListener("load", () => {
     if (!playing) jump.classList.remove("playing");
   });
-  video.addEventListener("waiting", checkBuffering);
+  // Keep the link usable while the network buffers. A slow load must never
+  // cancel the video or mark the animation as completed.
+  video.addEventListener("waiting", () => jump.classList.remove("pending"));
   video.addEventListener("playing", () => {
-    clearTimeout(stallTimer);
-    if (playing) jump.classList.add("playing");
+    if (playing) jump.classList.add("playing", "pending");
   });
   video.addEventListener("error", finish);
   video.addEventListener("ended", finish);
@@ -100,24 +96,27 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
 
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) {
+      visit++;
       started = false;
       playing = false;
-      clearTimeout(stallTimer);
       cancelAnimationFrame(frame);
       video.pause();
       jump.classList.remove("playing");
-      jump.classList.add("pending");
+      jump.classList.remove("pending");
       return;
     }
     if (entry.intersectionRatio < 0.4 || started) return;
     started = true;
     playing = true;
-    jump.classList.add("pending");
-    checkBuffering();
+    const currentVisit = visit;
     video.muted = true;
     video.playbackRate = 1.75;
     if (video.currentTime > 0) video.currentTime = 0;
-    video.play().then(watch).catch(finish);
+    video.play().then(() => {
+      if (visit === currentVisit) watch();
+    }).catch(() => {
+      if (visit === currentVisit) finish();
+    });
   }, { threshold: [0, 0.4] });
   observer.observe(jump);
 }
