@@ -41,3 +41,47 @@ if (demo) {
   explain();
   demo.hidden = false;
 }
+
+// Play the short lead-in once per visit, then hold the original jump still.
+const jump = document.getElementById("contact-gallery");
+if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const video = jump.querySelector("video");
+  const link = jump.querySelector("a");
+  const key = "about-jump-complete";
+  let seen = false;
+  try { seen = sessionStorage.getItem(key) === "1"; } catch {}
+
+  function finish() {
+    if (!jump.classList.contains("playing")) return;
+    jump.classList.remove("playing");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    try { sessionStorage.setItem(key, "1"); } catch {}
+    const text = link.textContent;
+    link.setAttribute("aria-label", text);
+    link.replaceChildren(...Array.from(text, (character, index) => {
+      const letter = document.createElement("span");
+      letter.textContent = character === " " ? "\u00a0" : character;
+      letter.style.animation = "hop 500ms " + index * 22 + "ms ease-out";
+      return letter;
+    }));
+  }
+
+  function watch() {
+    if (!jump.classList.contains("playing")) return;
+    if (video.currentTime >= 8.05 || video.ended) finish();
+    else requestAnimationFrame(watch);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    jump.classList.add("playing");
+    video.currentTime = 4.6;
+    video.playbackRate = 1.25;
+    video.play().then(watch).catch(finish);
+    setTimeout(finish, 4800);
+  }, { threshold: 0.32 });
+  if (!seen) observer.observe(jump);
+}

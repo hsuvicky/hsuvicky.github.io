@@ -39,7 +39,8 @@ a:hover, a[aria-current], button:hover { color: var(--rust) }
 header, nav, footer, .intro, article { display: flex; align-items: center; gap: 2rem }
 header { padding: 19px 0; border-bottom: 1px solid var(--line) }
 header a { text-decoration: none }
-.logo { margin-right: auto; font: 300 29px/1 "Segoe UI", sans-serif; letter-spacing: -.065em }
+header .blob-colony { align-self: end; margin: 0 auto -19px 0 }
+.logo { font: 300 29px/1 "Segoe UI", sans-serif; letter-spacing: -.065em }
 .logo i { color: var(--rust); font-weight: bold }
 nav { font-size: 15px; font-weight: 500 }
 button { background: transparent; border: 1px solid var(--line); border-radius: 2rem; padding: 8px 16px }
@@ -50,7 +51,7 @@ h1, h3, summary span { font: 400 27px/1.13 Georgia, serif; letter-spacing: -.03e
 h1 { font-size: clamp(37px, 5.1vw, 66px); line-height: 1.03; margin: 14px 0 20px; text-wrap: balance }
 em { color: var(--ink) }
 h3 { margin: 10px 0 }
-h2, small { color: var(--rust); font: 600 12px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .09em }
+h2 { font: 500 19px/1.4 "Segoe UI", sans-serif }
 h2 { margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--ink); color: var(--ink) }
 p { max-width: 72ch; margin: 0 0 14px }
 .intro p { font-size: 18px; max-width: 70ch; margin: 12px 0 0 }
@@ -67,7 +68,7 @@ summary:hover span, details[open] span { color: var(--rust) }
 input { accent-color: var(--ink); width: 100%; margin: 12px 0 }
 output { display: block; font-weight: 600 }
 .aside { padding: 26px 0 0; color: var(--ink) }
-footer { justify-content: space-between; align-items: end; margin: 36px 0 28px; border-bottom: 1px solid var(--line) }
+footer { justify-content: end; align-items: end; margin: 36px 0 28px; border-bottom: 1px solid var(--line) }
 .charm { position: relative; border: none }
 .charm p { position: absolute; right: 0; bottom: 100%; background: var(--wash); padding: 20px; width: min(82vw, 330px); z-index: 5 }
 .dark .charm img { filter: invert(1) }
@@ -78,11 +79,43 @@ article img { border-radius: 20% }
 figure { margin: 0 }
 figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin-bottom: 10px }
 figure:first-child img { object-fit: contain; background: var(--wash) }
-video { width: min(100%, 340px); max-height: 340px }
+#contact-gallery {
+  position: relative;
+  overflow: hidden;
+  background: #23251f;
+  aspect-ratio: 16 / 9;
+}
+#contact-gallery video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#contact-gallery a {
+  position: absolute;
+  top: 61%;
+  left: 53.7%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font: bold clamp(18px, 3vw, 28px) Georgia, serif;
+  text-shadow: 0 1px 4px #171c14, 0 2px 12px #171c14;
+  white-space: nowrap;
+}
+#contact-gallery.playing a:not(:focus) { opacity: 0; pointer-events: none }
+#contact-gallery a span { display: inline-block }
+@keyframes hop {
+  45% { transform: translateY(-.85em) }
+  78% { transform: translateY(.12em) }
+}
+.cv .role { margin: 0; color: var(--ink) }
 .cv { max-width: 800px; margin: 48px auto }
 .cv h3, .cv h2 { margin-top: 28px }
 .cv p { max-width: none; margin-top: 10px }
 #print { float: right }
+@media (min-width: 591px) and (max-width: 960px) {
+  header, nav { gap: 12px }
+  header .blob-colony { zoom: .42; margin-bottom: -45px }
+}
 @media (max-width: 820px) {
   .intro { display: block }
   .portrait { float: right; width: 76px; margin: 0 0 10px 14px }
@@ -97,12 +130,12 @@ video { width: min(100%, 340px); max-height: 340px }
   header { flex-wrap: wrap; gap: 12px; padding: 12px 0 }
   nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; font-size: 14px }
   .intro { padding: 30px 0 }
-  .intro small { display: block; max-width: 70% }
+  #contact-gallery { aspect-ratio: 1 }
   h1 { font-size: clamp(32px, 8.7vw, 41px); letter-spacing: -.04em }
   article { display: block }
   .gallery { gap: 16px; font-size: 14px }
   footer { gap: 4px }
-  .blob-colony { zoom: .68 }
+  header .blob-colony { zoom: .42; margin-bottom: -8px }
   #print { float: none }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -115,5 +148,5 @@ video { width: min(100%, 340px); max-height: 340px }
   .cv h1 { font-size: 28pt }
   .cv h3 { font-size: 14pt }
   .cv h2, .cv h3 { margin-top: 14px }
-  small, h2 { color: #354835; font-size: 9pt }
+  h2, .cv .role { color: #354835; font-size: 9pt }
 }
