@@ -30,6 +30,7 @@ if (demo) {
   const method = demo.querySelector("#method");
   const shipping = demo.querySelector("#shipping");
   const graph = demo.querySelector(".graph");
+  const service = demo.querySelector(".via");
   const fee = demo.querySelector("#fee");
   const math = demo.querySelector("#math");
   const decision = demo.querySelector("#decision");
@@ -40,10 +41,12 @@ if (demo) {
     const cost = Number(method.value);
     const total = subtotal + (shipping.checked ? cost : 0);
     graph.classList.toggle("excluded", !shipping.checked);
+    service.textContent = method.selectedOptions[0].textContent;
     fee.textContent = "$" + cost;
     math.textContent = shipping.checked
       ? "$" + subtotal + " + $" + cost + " = $" + total
       : "$" + subtotal + " excluding shipping";
+    graph.classList.toggle("over-limit", total > limit);
     decision.textContent = total > limit ? "2 approvals" : "1 approval";
 
     if (!event || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -218,8 +221,8 @@ if (personMap) {
     return select;
   }
 
-  const showEmployee = bindSegment(svg.querySelector(".employee"), "Maya",
-    "Maya uses 4 applications across 2 business functions.");
+  const showEmployee = bindSegment(svg.querySelector(".employee"), "Eva",
+    "Eva uses 4 applications across 2 business functions.");
   showEmployee();
 
   let start = -135;
@@ -244,6 +247,11 @@ if (personMap) {
       const title = element(group, "text", label === "Tableau" || label === "Payments" ? {style: "font-size:16px"} : {});
       const text = element(title, "textPath", {href: "#" + id, startOffset: "50%"});
       text.textContent = label;
+      if (label === "Microsoft 365") {
+        // Reserve a margin at both ends even with wider fallback fonts.
+        text.setAttribute("textLength", (radius * angle * Math.PI / 180 - 14).toFixed(1));
+        text.setAttribute("lengthAdjust", "spacingAndGlyphs");
+      }
     });
     start = end;
   });

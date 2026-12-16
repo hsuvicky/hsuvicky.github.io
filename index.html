@@ -7,9 +7,9 @@
   <meta name="description" content="Vicky Hsu, Senior Director at EY-Parthenon. Enterprise AI, knowledge graphs and product leadership in New York.">
   <link rel="canonical" href="https://hsuvicky.github.io/">
   <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="styles.css?v=41">
+  <link rel="stylesheet" href="styles.css?v=42">
   <link rel="stylesheet" href="blobs.css?v=32">
-  <script src="script.js?v=41" defer></script>
+  <script src="script.js?v=42" defer></script>
   <script src="blobs.js?v=32" defer></script>
 </head>
 <body>
@@ -44,26 +44,26 @@
       <section class="demo" hidden aria-label="Example approval rule">
         <div class="policy">
           <p>Orders over $500 need 2 approvals.</p>
+          <select id="method" aria-label="Shipping method">
+            <option value="25">Express shipping</option>
+            <option value="10">Standard shipping</option>
+          </select>
           <label><input type="checkbox" id="shipping" checked> Include shipping</label>
         </div>
         <div class="graph">
-          <svg viewBox="0 0 300 232" preserveAspectRatio="none" aria-hidden="true">
-            <path data-step="1" d="M150 14 C150 46 75 14 75 54 V125"/>
-            <path data-shipping data-step="1" d="M150 14 C150 46 225 14 225 54 V74"/>
-            <path data-shipping data-step="3" d="M225 74 V125"/>
-            <path data-step="5" d="M75 125 C75 157 150 136 150 171"/>
-            <path data-step="5" id="shipping-edge" d="M225 125 C225 157 150 136 150 171"/>
-            <path data-step="7" d="M150 171 V215"/>
+          <svg viewBox="0 0 300 206" preserveAspectRatio="none" aria-hidden="true">
+            <path data-step="1" d="M150 14 V32 H87 Q75 32 75 44 V58"/>
+            <path data-shipping data-step="1" d="M150 14 V32 H213 Q225 32 225 44 V58"/>
+            <path data-step="3" d="M75 58 V94"/>
+            <path data-shipping data-step="3" d="M225 58 V94"/>
+            <path data-step="5" d="M75 94 V106 Q75 118 87 118 H150 V142"/>
+            <path data-step="5" id="shipping-edge" d="M225 94 V106 Q225 118 213 118 H150"/>
+            <path data-step="7" d="M150 142 V188"/>
           </svg>
           <span class="node order" data-step="0">Order 42</span>
-          <span class="edge subtotal">subtotal</span>
+          <span class="edge subtotal" data-step="2">Subtotal</span>
           <span class="node amount" data-step="4">$490</span>
-          <span class="edge via">ships via</span>
-          <select id="method" data-shipping aria-label="Shipping method" data-step="2">
-            <option value="25">Express</option>
-            <option value="10">Standard</option>
-          </select>
-          <span class="edge costs">costs</span>
+          <span class="edge via" data-shipping data-step="2"></span>
           <span class="node" id="fee" data-shipping data-step="4">$25</span>
           <output for="method shipping" aria-live="polite" aria-atomic="true">
             <span class="node" id="math" data-step="6"></span>
@@ -79,11 +79,11 @@
       <p>For regulatory exams, I owned the roadmap for a knowledge graph that connected 420 business concepts to 4,000+ data elements across 120 domains. Auditors could trace figures in financial reports back to their original sources, reducing lookup time by 40% for more than 50 users.</p>
       <p>For technology modernization, we built an interactive view of how employees, teams, applications and software licenses were connected across the organization. Technology leaders could see where tools overlapped and identify opportunities to consolidate systems and reduce licensing costs.</p>
       <section class="person-map" hidden aria-label="Illustrative software usage and licensing data">
-        <svg viewBox="-164 -164 328 328" role="group" aria-label="Maya’s location, team and software licenses">
+        <svg viewBox="-164 -164 328 328" role="group" aria-label="Eva’s location, team and software licenses">
           <defs></defs>
           <g class="employee" fill="var(--wash)">
             <circle class="slice" r="40"></circle>
-            <text y="6" class="person-name">Maya</text>
+            <text y="6" class="person-name">Eva</text>
           </g>
         </svg>
         <div>
