@@ -7,9 +7,9 @@
   <meta name="description" content="Vicky Hsu, Senior Director at EY-Parthenon. Enterprise AI, knowledge graphs and product leadership in New York.">
   <link rel="canonical" href="https://hsuvicky.github.io/about/">
   <link rel="icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../styles.css?v=40">
+  <link rel="stylesheet" href="../styles.css?v=43">
   <link rel="stylesheet" href="../blobs.css?v=32">
-  <script src="../script.js?v=40" defer></script>
+  <script src="../script.js?v=43" defer></script>
   <script src="../blobs.js?v=32" defer></script>
 </head>
 <body>
@@ -42,14 +42,14 @@
     <h3>StockReply</h3>
     <p>I built a Chrome extension that fills in saved replies with shop details. Sellers can use shortcuts in Gmail, Shopify and Etsy.</p>
     <p>Chrome Web Store review is pending.</p>
-    <a href="../assets/stockreply-preview.jpg">See a sample reply</a>
+    <a id="sample-link" href="../assets/stockreply-preview.jpg">See a sample reply</a>
   </article>
   <article id="monkev">
     <img src="../assets/monkev-app-icon.png" width="52" height="52" alt="">
     <h3>MonkEV</h3>
     <p>A partner and I built a blackjack trainer for iPhone. It lets you practice the hands you keep getting wrong.</p>
     <p>We released it in May 2026.</p>
-    <a href="https://apps.apple.com/app/id6761668929">View on the App Store</a>
+    <a href="https://apps.apple.com/app/id6761668929" target="_blank" rel="noopener noreferrer" aria-label="View on the App Store (opens in a new tab)">View on the App Store</a>
   </article>
   <article id="mooscles">
     <img src="../assets/mooscles-mark.svg" width="52" height="52" alt="">
@@ -73,6 +73,13 @@
   <a href="https://www.linkedin.com/in/hsuvicky/">Contact me via LinkedIn</a>
 </section>
 </main>
+<dialog id="sample-preview" aria-label="StockReply sample reply">
+  <form method="dialog">
+    <button aria-label="Close sample" autofocus>×</button>
+  </form>
+  <img src="../assets/stockreply-preview.jpg" loading="lazy" width="1280" height="800"
+       alt="StockReply suggests replies to a pickup request using a florist’s Brooklyn location and shop hours.">
+</dialog>
 <footer>
   <a class="social" href="https://www.linkedin.com/in/hsuvicky/">
     <img src="../assets/linkedin-icon.png" width="26" height="26" alt="Vicky Hsu on LinkedIn">

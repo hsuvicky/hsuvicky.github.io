@@ -347,3 +347,25 @@ figure:first-child img { object-fit: contain; background: var(--wash) }
   .loans { font-size: 14px }
   .loans thead { font-size: 13px }
 }
+
+html:has(#sample-preview[open]) { overflow: hidden }
+#sample-preview {
+  width: min(92vw, 1120px, calc((100dvh - 92px) * 1.6));
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--text);
+}
+#sample-preview::backdrop { background: rgb(10 20 15 / 72%) }
+#sample-preview form { display: flex; justify-content: end; padding: 2px }
+#sample-preview button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: 28px/1 system-ui, sans-serif;
+  border: 0;
+  outline-offset: -4px;
+}
+#sample-preview button:hover { background: var(--wash) }
+#sample-preview img { display: block; width: 100%; height: auto }

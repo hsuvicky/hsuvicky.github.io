@@ -278,3 +278,18 @@ if (views) {
   }
   views.hidden = false;
 }
+
+const preview = document.querySelector("#sample-preview");
+if (preview?.showModal) {
+  const trigger = document.querySelector("#sample-link");
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    preview.showModal();
+  });
+  preview.addEventListener("click", event => {
+    if (event.target === preview) preview.close();
+  });
+  preview.addEventListener("close", () => trigger.focus({ preventScroll: true }));
+}
