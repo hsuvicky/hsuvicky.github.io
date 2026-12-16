@@ -7,9 +7,9 @@
   <meta name="description" content="Vicky Hsu, Senior Director at EY-Parthenon. Enterprise AI, knowledge graphs and product leadership in New York.">
   <link rel="canonical" href="https://hsuvicky.github.io/">
   <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="styles.css?v=37">
+  <link rel="stylesheet" href="styles.css?v=38">
   <link rel="stylesheet" href="blobs.css?v=32">
-  <script src="script.js?v=37" defer></script>
+  <script src="script.js?v=38" defer></script>
   <script src="blobs.js?v=32" defer></script>
 </head>
 <body>
@@ -44,24 +44,32 @@
       <section class="demo" hidden aria-labelledby="example-title">
         <h3 id="example-title">Does shipping change the approval?</h3>
         <p>In this example, orders over $500 need 2 approvals. All other orders need 1.</p>
-        <table aria-label="Order facts expressed as semantic triples">
-          <thead><tr><th scope="col">Subject</th><th scope="col">Predicate</th><th scope="col">Object</th></tr></thead>
-          <tbody>
-            <tr><td>Order 42</td><td>has subtotal</td><td>$490</td></tr>
-            <tr><td>Order 42</td><td>ships via</td><td>
-              <select id="method" aria-label="Shipping method">
-                <option value="25">Express</option>
-                <option value="10">Standard</option>
-              </select>
-            </td></tr>
-            <tr><td><strong id="service">Express</strong></td><td>costs</td><td id="fee">$25</td></tr>
-          </tbody>
-        </table>
         <label><input type="checkbox" id="shipping" checked> Count shipping toward the limit</label>
-        <output for="method shipping" aria-live="polite" aria-atomic="true">
-          <span id="math">$490 + $25 = $515</span>
-          <strong id="decision">2 approvals</strong>
-        </output>
+        <div class="graph">
+          <svg viewBox="0 0 400 364" preserveAspectRatio="none" aria-hidden="true">
+            <path data-step="1" d="M200 24 C200 76 100 24 100 86 V180"/>
+            <path data-shipping data-step="1" d="M200 24 C200 76 300 24 300 86 V100"/>
+            <path data-shipping data-step="3" d="M300 100 V180"/>
+            <path data-step="5" d="M100 180 V192 C100 248 200 196 200 258"/>
+            <path data-step="5" id="shipping-edge" d="M300 180 V192 C300 248 200 196 200 258"/>
+            <path data-step="7" d="M200 258 V340"/>
+          </svg>
+          <span class="node order" data-step="0">Order 42</span>
+          <span class="edge subtotal">has subtotal</span>
+          <span class="node amount" data-step="4">$490</span>
+          <span class="edge via">ships via</span>
+          <select id="method" data-shipping aria-label="Shipping method" data-step="2">
+            <option value="25">Express</option>
+            <option value="10">Standard</option>
+          </select>
+          <span class="edge costs">costs</span>
+          <span class="node" id="fee" data-shipping data-step="4">$25</span>
+          <output for="method shipping" aria-live="polite" aria-atomic="true">
+            <span class="node" id="math" data-step="6"></span>
+            <span class="edge" id="comparison"></span>
+            <strong class="node" id="decision" data-step="8"></strong>
+          </output>
+        </div>
       </section>
     </div>
   </details>
