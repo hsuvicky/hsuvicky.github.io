@@ -51,7 +51,7 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
   const video = jump.querySelector("video");
   const link = jump.querySelector("a");
   const still = jump.querySelector("img");
-  const apex = 8.05;
+  const apex = 8.05 / 1.75; // Web copy is encoded at 1.75x.
   const label = link.textContent;
   let frame;
   let playing = false;
@@ -110,7 +110,6 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
     playing = true;
     const currentVisit = visit;
     video.muted = true;
-    video.playbackRate = 1.75;
     if (video.currentTime > 0) video.currentTime = 0;
     video.play().then(() => {
       if (visit === currentVisit) watch();
