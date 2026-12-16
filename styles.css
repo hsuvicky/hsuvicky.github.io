@@ -203,7 +203,6 @@ figure:first-child img { object-fit: contain; background: var(--wash) }
 }
 .social { display: grid; place-items: center; width: 44px; height: 44px }
 .contact { display: flex; flex-wrap: wrap; gap: 4px 24px }
-.print-contact { display: none }
 .entry {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -293,7 +292,6 @@ figure:first-child img { object-fit: contain; background: var(--wash) }
   body { width: 100%; background: white; color: black; font-size: 10pt; line-height: 1.35 }
   .cv { margin: 0 }
   .cv h1 { font-size: 28pt }
-   .print-contact { display: inline }
   .entry { margin-top: 9px }
   .cv .entry h3 { font-size: 12pt; margin: 0 }
   .cv .entry p { margin-top: 2px }
