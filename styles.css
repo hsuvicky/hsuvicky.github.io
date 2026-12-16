@@ -136,10 +136,12 @@ figure:first-child img { object-fit: contain; background: var(--wash) }
   white-space: nowrap;
 }
 #contact-gallery.pending a:not(:focus) { opacity: 0; pointer-events: none }
-#contact-gallery a span { display: inline-block }
+#contact-gallery.landed a { animation: hop 380ms ease-out }
 @keyframes hop {
-  45% { transform: translateY(-.85em) }
-  78% { transform: translateY(.12em) }
+  0% { opacity: 0; transform: translate(-50%, -15%) scale(.88) }
+  42% { opacity: 1; transform: translate(-50%, -58%) scale(1.04) }
+  75% { transform: translate(-50%, -47%) scale(.99) }
+  100% { transform: translate(-50%, -50%) }
 }
 .social { display: grid; place-items: center; width: 44px; height: 44px }
 .contact { display: flex; flex-wrap: wrap; gap: 4px 24px }
@@ -163,15 +165,18 @@ figure:first-child img { object-fit: contain; background: var(--wash) }
 .cv { max-width: 800px; margin: 48px auto }
 .cv h2 { margin-top: 28px }
 .cv p { max-width: none; margin-top: 10px }
-#print { float: right }
 @media (min-width: 591px) and (max-width: 960px) {
   header, nav { gap: 12px }
-  header .blob-colony { zoom: .42; margin-bottom: -45px }
+  header .blob-colony { zoom: .75; margin-bottom: -25.33px }
+}
+@media (min-width: 591px) and (max-width: 700px) {
+  header .blob-colony { zoom: .5; margin-bottom: -38px }
 }
 @media (max-width: 820px) {
-  #projects { grid-template-columns: 1fr; gap: 26px }
+  #projects { grid-template-columns: 1fr; gap: 24px }
   article { grid-template-rows: auto; gap: 6px 14px }
-  article img { width: 42px; height: 42px }
+  article img { width: 48px; height: 48px }
+  article a { display: flex; align-items: center; min-height: 44px; margin: -6px 0 }
   .intro { display: block }
   .portrait { float: right; width: 76px; margin: 0 0 10px 14px }
   .intro p { font-size: 16px }
@@ -182,17 +187,45 @@ figure:first-child img { object-fit: contain; background: var(--wash) }
   .gallery { grid-template-columns: repeat(2, 1fr) }
 }
 @media (max-width: 590px) {
-  header { flex-wrap: wrap; gap: 12px; padding: 12px 0 }
-  nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; font-size: 14px }
-  .intro { padding: 30px 0 }
-  #contact-gallery { aspect-ratio: 1 }
-  #contact-gallery a { left: 56%; top: 59% }
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 12px; padding: 0; border: none }
+  .logo { grid-row: 1; align-content: center; min-height: 66px }
+  #theme { grid-column: 3; grid-row: 1 }
+  header .blob-colony { grid-column: 2; grid-row: 1; margin: 0; zoom: .75 }
+  nav { grid-column: 1 / -1; justify-content: space-between; gap: 4px; border-top: 1px solid var(--line) }
+  nav a { display: grid; align-items: center; min-height: 44px; min-width: 44px }
+  .intro { padding: 14px 0 32px }
+  .intro h1 { margin-top: 0 }
+  #contact-gallery { aspect-ratio: 4 / 3 }
+  #contact-gallery a { left: 54.4%; top: 58%; padding: 12px 0; font-size: clamp(16px, 4.6vw, 20px) }
   h1 { font-size: clamp(32px, 8.7vw, 41px); letter-spacing: -.04em }
 
   .gallery { gap: 16px; font-size: 14px }
   footer { gap: 4px }
-  header .blob-colony { zoom: .42; margin-bottom: -8px }
-  #print { float: none }
+  .cv { margin: 20px auto }
+  .cv h1 { margin: 0 0 14px }
+  .entry h3 { text-wrap: balance }
+}
+@media (max-width: 440px) {
+  header .blob-colony:has(.blob:nth-child(4)) { zoom: .59 }
+}
+@media (max-width: 380px) {
+  .logo { font-size: 26px }
+  header .blob-colony:has(.blob:nth-child(3)) { zoom: .5 }
+}
+@media (max-width: 340px) {
+  header { column-gap: 8px }
+  header .blob-colony:has(.blob:nth-child(3)) { zoom: .45 }
+}
+@media (pointer: coarse) {
+  /* Extend the tap area upwards without shifting the jelly off the baseline. */
+  .blob::before {
+    content: "";
+    position: absolute;
+    inset: auto -2px 0;
+    height: max(100%, 48px);
+  }
+  #theme { width: 44px; height: 44px }
+  @media (prefers-reduced-motion: no-preference) { article:active img { transform: rotate(-5deg) } }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before { animation: none !important; transition: none !important }

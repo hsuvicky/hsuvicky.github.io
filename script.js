@@ -18,12 +18,6 @@ theme.onclick = () => {
   try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
 };
 
-const printButton = document.querySelector("#print");
-if (printButton) {
-  printButton.hidden = false;
-  printButton.onclick = () => window.print();
-}
-
 function revealProject() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.matches("#achievements details")) target.open = true;
@@ -51,8 +45,9 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
   const video = jump.querySelector("video");
   const link = jump.querySelector("a");
   const still = jump.querySelector("img");
-  const apex = 8.05 / 1.75; // Web copy is encoded at 1.75x.
-  const label = link.textContent;
+  // In jump-short.mp4 the arms lift at 3s and the jump peaks at 3.16s.
+  const lift = 3;
+  const apex = 3.16;
   let frame;
   let playing = false;
   let started = false;
@@ -66,17 +61,15 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
     jump.classList.remove("pending");
     // If the still is late, retain the paused frame until it is ready.
     if (still.naturalWidth || video.readyState < 2) jump.classList.remove("playing");
-    link.setAttribute("aria-label", label);
-    link.replaceChildren(...Array.from(label, (character, index) => {
-      const letter = document.createElement("span");
-      letter.textContent = character === " " ? "\u00a0" : character;
-      letter.style.animation = "hop 600ms " + index * 28 + "ms ease-out";
-      return letter;
-    }));
+    jump.classList.add("landed");
   }
 
   function watch() {
     if (!playing) return;
+    if (video.currentTime >= lift && !jump.classList.contains("landed")) {
+      jump.classList.remove("pending");
+      jump.classList.add("landed");
+    }
     if (video.currentTime >= apex || video.ended) finish();
     else frame = requestAnimationFrame(watch);
   }
@@ -88,7 +81,10 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
   // cancel the video or mark the animation as completed.
   video.addEventListener("waiting", () => jump.classList.remove("pending"));
   video.addEventListener("playing", () => {
-    if (playing) jump.classList.add("playing", "pending");
+    if (playing) {
+      jump.classList.add("playing");
+      jump.classList.toggle("pending", video.currentTime < lift);
+    }
   });
   video.addEventListener("error", finish);
   video.addEventListener("ended", finish);
@@ -101,8 +97,7 @@ if (jump && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mo
       playing = false;
       cancelAnimationFrame(frame);
       video.pause();
-      jump.classList.remove("playing");
-      jump.classList.remove("pending");
+      jump.classList.remove("playing", "pending", "landed");
       return;
     }
     if (entry.intersectionRatio < 0.4 || started) return;
