@@ -7,9 +7,9 @@
   <meta name="description" content="Vicky Hsu, Senior Director at EY-Parthenon. Enterprise AI, knowledge graphs and product leadership in New York.">
   <link rel="canonical" href="https://hsuvicky.github.io/">
   <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=29">
   <link rel="stylesheet" href="blobs.css">
-  <script src="script.js?v=28" defer></script>
+  <script src="script.js?v=29" defer></script>
   <script src="blobs.js" defer></script>
 </head>
 <body>
@@ -21,7 +21,6 @@
     <a href="index.html" aria-current="page">Work</a>
     <a href="about/index.html">About</a>
     <a href="resume.html">Résumé</a>
-    <a href="https://www.linkedin.com/in/hsuvicky/">LinkedIn</a>
   </nav>
   <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">◐</button>
 </header>
@@ -30,22 +29,21 @@
   <img class="portrait" src="assets/vicky-hsu-portrait.png" alt="Vicky Hsu" width="176" height="176">
   <div>
     <h1>Vicky <em>Hsu</em></h1>
-    <p>I’m a Senior Director at EY‑Parthenon, where I lead product strategy and commercialization for an enterprise AI platform. I also write code for the interface.</p>
+    <p>I’m a Senior Director at EY-Parthenon. I lead product strategy and commercialization for a neurosymbolic AI platform.</p>
   </div>
 </section>
 
 <section id="achievements">
   <h2>Selected work</h2>
   <details id="enterprise-ai">
-    <summary><span>Enterprise AI</span>My team built a way to test business rules against live data.</summary>
+    <summary><span>Enterprise AI</span>We help teams see which facts and policies led to a decision.</summary>
     <div class="story">
-      <p>Say a policy requires a second approval for orders over $500. What happens at exactly $500?</p>
-      <p>Our platform uses AI to draft rules from policy documents. The people who know the policy can correct those rules before they connect any data. Once they do, they can test a case and see which facts and rules determined the answer.</p>
-      <p>I own the roadmap for this neurosymbolic AI platform. I work with engineering and design on how people review changes to a rule and test it before release.</p>
+      <p>Suppose an order over $500 needs 2 approvals. Does shipping count toward the $500? The policy might say “order total,” but the database has several totals.</p>
+      <p>That’s where the ontology comes in. It defines what an order is, how it relates to its line items and which calculation counts as the total. We use AI to draft those definitions and rules from documents. The people who own the policy can correct them before testing them against live data.</p>
+      <p>I set the roadmap for how teams build and approve these models. We keep earlier versions so someone reviewing a decision can see which rules applied at the time.</p>
       <div class="demo" hidden>
-        <label for="amount">Example order</label>
-        <input id="amount" type="range" min="250" max="750" step="25" value="525">
-        <output for="amount"></output>
+        <label><input type="checkbox" id="shipping" checked> Include $25 shipping in a $490 order</label>
+        <output for="shipping"></output>
       </div>
     </div>
   </details>
@@ -54,17 +52,20 @@
     <div class="story"><p>Auditors needed to work backward from a figure in a report to its source. I owned the roadmap for a knowledge graph connecting 420 business concepts to 4,000+ data elements across 120 domains. Auditors could follow those relationships across systems.</p></div>
   </details>
   <details id="lending">
-    <summary><span>Syndicated lending</span>I led a five-week integration across four financial institutions.</summary>
-    <div class="story"><p>I worked with more than 30 stakeholders to agree on a common data model for syndicated loans. Our seven-person engineering team delivered over 25 features in the first release.</p></div>
+    <summary><span>Syndicated lending</span>I led an integration across 4 financial institutions in 4 weeks.</summary>
+    <div class="story"><p>I worked with more than 30 stakeholders to agree on a common data model for syndicated loans. Our 7-person engineering team delivered over 25 features in the MVP.</p></div>
   </details>
   <details id="experience">
-    <summary><span>Digital experience</span>Page load times fell by 25% after a migration I led across four teams.</summary>
+    <summary><span>Digital experience</span>Page load times fell by 25% after a migration I led across 4 teams.</summary>
     <div class="story"><p>We needed to keep marketing attribution reliable while moving to Adobe Experience Cloud and Snowflake. My teams migrated over 70 experiment tags to Adobe Target and defined more than 25 checks for data quality.</p></div>
   </details>
 </section>
-<p class="aside">I also helped build <a href="about/index.html#projects">MonkEV</a>, a blackjack trainer for iPhone.</p>
+<p class="aside">I also built <a href="about/index.html#stockreply">StockReply</a> for online sellers and helped make <a href="about/index.html#monkev">MonkEV</a>, a blackjack trainer for iPhone.</p>
 </main>
 <footer>
+  <a class="social" href="https://www.linkedin.com/in/hsuvicky/">
+    <img src="assets/linkedin-icon.png" width="26" height="26" alt="Vicky Hsu on LinkedIn">
+  </a>
   <details class="charm">
     <summary aria-label="About Wenchang Dijun"><img src="assets/wenchang-rider-transparent.png" alt="Wenchang Dijun" width="34" height="40"></summary>
     <p><a href="https://commons.wikimedia.org/wiki/File:The_dragon%2C_image%2C_and_demon%3B_or%2C_The_three_religions_of_China-_Confucianism%2C_Buddhism%2C_and_Taoism%2C_giving_an_account_of_the_mythology%2C_idolatry%2C_and_demonolatry_of_the_Chinese_%281887%29_%2814597250540%29.jpg">Wenchang Dijun (文昌帝君)</a> is a deity widely worshipped in Taiwan. Students and professionals seek his guidance with exams and their careers.</p>

@@ -28,16 +28,14 @@ revealProject();
 
 const demo = document.querySelector(".demo");
 if (demo) {
-  const amount = demo.querySelector("input");
+  const shipping = demo.querySelector("#shipping");
   const result = demo.querySelector("output");
   function explain() {
-    const value = amount.valueAsNumber;
-    amount.setAttribute("aria-valuetext", "$" + value);
-    result.textContent = value > 500
-      ? "$" + value + " exceeds $500. Request a second approval."
-      : "$" + value + " is within the $500 limit. One approval is enough.";
+    result.textContent = shipping.checked
+      ? "$515 exceeds the $500 limit, so the order needs 2 approvals."
+      : "$490 falls below the $500 limit, so the order needs 1 approval.";
   }
-  amount.addEventListener("input", explain);
+  shipping.addEventListener("change", explain);
   explain();
   demo.hidden = false;
 }
