@@ -197,15 +197,17 @@ if (personMap) {
     return "A " + radius + " " + radius + " 0 0 " + (end > start ? 1 : 0) + " " + point(radius, end);
   }
 
-  function bindSegment(group, label, insight) {
+  function bindSegment(group, label, insight, key) {
     group.setAttribute("role", "button");
     group.setAttribute("tabindex", "0");
-    group.setAttribute("aria-label", label);
+    group.setAttribute("aria-label", (key?.textContent ?? "Employee") + ", " + label);
     group.setAttribute("aria-pressed", "false");
     function select() {
       if (group.getAttribute("aria-pressed") === "true") return;
       svg.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
       group.setAttribute("aria-pressed", "true");
+      personMap.querySelector(".map-key .active")?.classList.remove("active");
+      key?.classList.add("active");
       description.textContent = insight;
     }
     group.addEventListener("click", select);
@@ -225,13 +227,15 @@ if (personMap) {
     "Eva uses 4 applications across 2 business functions.");
   showEmployee();
 
+  const [locationKey, teamKey, softwareKey] = personMap.querySelectorAll(".map-key li");
   let start = -135;
   paths.forEach(({nodes, color, angle}, index) => {
+    const branch = index === 0 ? locationKey : index === paths.length - 1 ? teamKey : softwareKey;
     const end = start + angle;
     const step = 114 / nodes.length;
     nodes.forEach(([label, insight], ring) => {
       const group = element(svg, "g", {fill: color});
-      bindSegment(group, label, insight);
+      bindSegment(group, label, insight, branch.children[ring]);
       const inner = 42 + ring * step;
       const outer = inner + step;
       const d = "M " + point(inner, start) + arc(inner, start, end) +

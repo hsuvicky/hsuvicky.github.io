@@ -313,6 +313,18 @@ figure:first-child img { object-fit: contain; background: var(--wash) }
   pointer-events: none;
 }
 .person-map .person-name { font: 21px Georgia, serif; fill: var(--text) }
+.person-map .person-role { font-size: 13px; fill: var(--text) }
+.map-key { list-style: none; padding: 0; margin: 0 0 12px; font-size: 14px; line-height: 1.7 }
+.map-key li::before {
+  content: "";
+  display: inline-block;
+  width: .75em;
+  height: .75em;
+  margin-right: .5em;
+  border-radius: 50%;
+  background: var(--key);
+}
+.map-key span.active { text-decoration: underline; text-underline-offset: 3px }
 .person-map g { cursor: pointer }
 .person-map small { color: var(--ink); font-weight: 600 }
 .person-map .slice { stroke: var(--paper); stroke-width: 2px; fill-opacity: .72 }
